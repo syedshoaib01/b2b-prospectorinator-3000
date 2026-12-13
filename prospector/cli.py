@@ -1,18 +1,13 @@
 """CLI entrypoint for the B2B lead prospector."""
 
-from enum import StrEnum
+from pathlib import Path
 from typing import Optional
 
 import typer
 
-
-class SourceOption(StrEnum):
-    """CLI input source selector."""
-
-    PLACES = "places"
-    CSV = "csv"
-    ALL = "all"
-
+from prospector.config import load_config
+from prospector.models import Source
+from prospector.settings import ConfigError, load_settings
 
 app = typer.Typer(add_completion=False, help="Discover, audit, and score B2B leads.")
 
@@ -21,8 +16,8 @@ app = typer.Typer(add_completion=False, help="Discover, audit, and score B2B lea
 def main(
     niche: Optional[str] = typer.Option(None, "--niche", help="Target niche key from config."),
     city: Optional[str] = typer.Option(None, "--city", help="Target city key from config."),
-    source: SourceOption = typer.Option(
-        SourceOption.ALL,
+    source: Source = typer.Option(
+        Source.ALL,
         "--source",
         case_sensitive=False,
         help="Lead ingestion source.",
@@ -45,7 +40,20 @@ def main(
     ),
 ) -> None:
     """Run the B2B prospecting pipeline."""
+    config_dir = Path("config")
+    try:
+        config = load_config(config_dir)
+        settings = load_settings()
+        if not purge_places:
+            if not niche or not city:
+                raise ConfigError("Both --niche and --city are required unless --purge-places is set.")
+            config.validate_target(niche, city)
+            settings.validate_for_source(source)
+    except ConfigError as exc:
+        typer.echo(f"Configuration error: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+
     typer.echo(
-        f"Stub CLI: niche={niche}, city={city}, source={source.value}, "
+        f"Configured run: niche={niche}, city={city}, source={source.value}, "
         f"rescore={rescore}, limit={limit}, purge_places={purge_places}"
     )
