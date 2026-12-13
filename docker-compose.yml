@@ -1,0 +1,15 @@
+services:
+  prospector:
+    build: .
+    platform: linux/amd64
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+      - ./config:/app/config:ro
+    mem_limit: 250m
+    memswap_limit: 250m
+    cpus: 2
+    init: true
+    restart: "no"

@@ -1,0 +1,8 @@
+.env
+data/
+tests/
+.git
+.venv/
+.agents/
+__pycache__/
+.pytest_cache/

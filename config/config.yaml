@@ -1,0 +1,52 @@
+niches:
+  interior_design:
+    queries: ["interior designers in {locality}, {city}", "turnkey interior design studio in {locality}, {city}"]
+  architecture:
+    queries: ["architecture firms in {locality}, {city}", "boutique architects in {locality}, {city}"]
+  real_estate_dev:
+    queries: ["villa developers in {locality}, {city}", "residential real estate developers in {locality}, {city}"]
+cities:
+  hyderabad:
+    display_name: Hyderabad
+    localities: [Jubilee Hills, Banjara Hills, Kokapet, Gachibowli, Madhapur, Financial District]
+places:
+  max_enterprise_calls_per_month: 850
+  page_size: 20
+  max_pages: 3
+  content_retention_days: 30
+audit:
+  concurrency: 5
+  timeout_seconds: 12
+  max_redirects: 5
+  max_html_bytes: 2000000
+  user_agent: "Mozilla/5.0 (compatible; ProspectorAudit/1.0)"
+pagespeed:
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_base_seconds: 2
+filtering:
+  chain_review_threshold: 800
+  chain_min_locations: 3
+  chain_keywords: [franchise, experience centre, experience center, livspace, homelane, design cafe]
+  luxury_keywords: [atelier, bespoke, turnkey, couture, estates, villa, architects]
+  social_hosts: [instagram.com, facebook.com, linktr.ee, linkedin.com, wa.me, youtube.com, houzz.com, houzz.in]
+  free_domain_suffixes: [blogspot.com, wordpress.com, business.site, wixsite.com, weebly.com, squarespace.com, webflow.io, myshopify.com, sites.google.com]
+scoring:
+  perf_poor_below: 45
+  perf_good_from: 70
+  reviews_active: 15
+  reviews_some: 3
+  pay_min_rating: 4.3
+  pay_min_reviews: 25
+  active_without_presence_points: 1
+  csv_missing_status_is_operational: true
+csv:
+  aliases:
+    name: [name, business_name]
+    phone: [phone, national_phone]
+    website: [website, url]
+    address: [address]
+    rating: [rating]
+    user_rating_count: [reviews, user_rating_count]
+    category: [category]
+    business_status: [business_status]
