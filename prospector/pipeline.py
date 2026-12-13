@@ -24,6 +24,7 @@ from prospector.db import (
     save_audit,
     upsert_lead,
 )
+from prospector.export import export_batch
 from prospector.filtering import evaluate_lead
 from prospector.ingest.csv_import import load_csv_leads
 from prospector.ingest.places import fetch_places_leads
@@ -254,6 +255,15 @@ async def run_pipeline(
                             task.cancel()
                     await asyncio.gather(*tasks, return_exceptions=True)
                     raise
+
+            xlsx_path, csv_path = export_batch(
+                conn,
+                niche=niche,
+                city=city,
+                exports_dir=data_dir / "exports",
+            )
+            summary.xlsx_path = xlsx_path
+            summary.csv_path = csv_path
     finally:
         conn.close()
 
